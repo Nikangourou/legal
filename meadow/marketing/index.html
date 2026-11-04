@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meadow - Eat less meat, grow your farm</title>
+  <meta name="description" content="Meadow is a cosy farm game: a one-tap morning check-in, a farm that grows, animals that matter, no punishment. No account needed, what you ate is never shown to anyone.">
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+    nav { display: none; gap: .5rem; margin-bottom: 1.5rem; }
+    .js nav { display: flex; }
+    nav button { font: inherit; padding: .3rem .8rem; border: 1px solid currentColor; border-radius: .4rem; background: none; color: inherit; cursor: pointer; }
+    nav button[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }
+    .js section[lang]:not(.active) { display: none; }
+    section + section { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #8884; }
+    .js section + section { margin-top: 0; padding-top: 0; border-top: 0; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Language / Langue">
+    <button type="button" data-set="en">English</button>
+    <button type="button" data-set="fr">Français</button>
+  </nav>
+
+  <section lang="en" id="en">
+    <h1>Meadow</h1>
+    <p><strong>Eat a little less meat and watch your farm grow.</strong> A cosy farm game where each morning you tell it how many animals you ate the day before. The better it goes, the more your farm and your herd grow. Published by Nikangourou.</p>
+
+    <h2>Features</h2>
+    <ul>
+      <li><strong>A one-tap morning check-in</strong>, the only link with what you eat.</li>
+      <li><strong>A farm to grow</strong>: plant and water crops, harvest, cook, deliver orders and level up.</li>
+      <li><strong>Animals that matter</strong>: chickens, sheep, pigs, rabbits and cows wander your farm, give you goods and love being petted.</li>
+      <li><strong>No punishment</strong>: a bad day or a day away only lets a few weeds grow.</li>
+      <li><strong>Play with friends</strong>: add them with a code and see their farm next to yours.</li>
+      <li><strong>Cosmetic skins and seasonal events</strong> for your farm and your animals, bought one by one. Never needed to progress.</li>
+    </ul>
+
+    <h2>Private by design</h2>
+    <p>No account needed. What you ate is never shown to anyone. No ads, no analytics.</p>
+
+    <h2>Available on iOS</h2>
+    <p>The game is in French.</p>
+    <p>Meadow is a game, not medical or dietary advice.</p>
+    <p>Questions or suggestions? See the <a href="../#en">support page</a> or write to <a href="mailto:nikangourou+meadow@icloud.com">nikangourou+meadow@icloud.com</a>.</p>
+    <p><a href="../#en">Support</a> · <a href="../privacy/#en">Privacy policy</a></p>
+  </section>
+
+  <section lang="fr" id="fr">
+    <h1>Meadow</h1>
+    <p><strong>Mangez un peu moins de viande et regardez votre ferme grandir.</strong> Un jeu de ferme tout doux où, chaque matin, vous indiquez combien d'animaux vous avez mangés la veille. Plus ça se passe bien, plus votre ferme et votre troupeau s'agrandissent. Édité par Nikangourou.</p>
+
+    <h2>Fonctionnalités</h2>
+    <ul>
+      <li><strong>Un relevé du matin en un toucher</strong>, le seul lien avec ce que vous mangez.</li>
+      <li><strong>Une ferme à faire grandir</strong> : planter, arroser, récolter, cuisiner, livrer des commandes et monter de niveau.</li>
+      <li><strong>Des animaux qui comptent</strong> : poules, moutons, cochons, lapins et vaches se promènent dans votre ferme, vous donnent des produits et adorent les caresses.</li>
+      <li><strong>Aucune punition</strong> : une mauvaise journée ou une absence fait seulement pousser quelques mauvaises herbes.</li>
+      <li><strong>Jouez avec vos amis</strong> : ajoutez-les avec un code et voyez leur ferme à côté de la vôtre.</li>
+      <li><strong>Skins cosmétiques et événements de saison</strong> pour votre ferme et vos animaux, achetés à l'unité. Jamais nécessaires pour progresser.</li>
+    </ul>
+
+    <h2>Respect de la vie privée</h2>
+    <p>Pas de compte obligatoire. Ce que vous avez mangé n'est montré à personne. Ni publicité, ni outil d'analyse.</p>
+
+    <h2>Disponible sur iOS</h2>
+    <p>Meadow est un jeu, pas un conseil médical ou diététique.</p>
+    <p>Une question ou une suggestion ? Consultez la <a href="../#fr">page d'assistance</a> ou écrivez à <a href="mailto:nikangourou+meadow@icloud.com">nikangourou+meadow@icloud.com</a>.</p>
+    <p><a href="../#fr">Assistance</a> · <a href="../privacy/#fr">Politique de confidentialité</a></p>
+  </section>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var sections = { en: document.getElementById('en'), fr: document.getElementById('fr') };
+      var buttons = document.querySelectorAll('nav button');
+      function show(lang) {
+        root.lang = lang;
+        for (var k in sections) sections[k].classList.toggle('active', k === lang);
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === lang); });
+        try { history.replaceState(null, '', '#' + lang); } catch (e) {}
+      }
+      root.classList.add('js');
+      buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.set); }); });
+      var wanted = location.hash.slice(1);
+      if (!sections[wanted]) wanted = (navigator.language || 'en').slice(0, 2) === 'fr' ? 'fr' : 'en';
+      show(wanted);
+    })();
+  </script>
+</body>
+</html>
