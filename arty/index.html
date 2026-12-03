@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arty - Support / Assistance</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+    nav { display: none; gap: .5rem; margin-bottom: 1.5rem; }
+    .js nav { display: flex; }
+    nav button { font: inherit; padding: .3rem .8rem; border: 1px solid currentColor; border-radius: .4rem; background: none; color: inherit; cursor: pointer; }
+    nav button[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }
+    .js section[lang]:not(.active) { display: none; }
+    section + section { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #8884; }
+    .js section + section { margin-top: 0; padding-top: 0; border-top: 0; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Language / Langue">
+    <button type="button" data-set="en">English</button>
+    <button type="button" data-set="fr">Français</button>
+  </nav>
+
+  <section lang="en" id="en">
+    <h1>Arty - Support</h1>
+    <p>Arty is a mobile app to learn art history: short lessons, quizzes about artworks and a gallery of the works you have discovered. It is published by Nikangourou, an individual developer based in France. If you have a question, found a bug or have a suggestion, write to me:</p>
+    <p><a href="mailto:nikangourou+arty@icloud.com">nikangourou+arty@icloud.com</a></p>
+
+    <h2>Reporting a problem</h2>
+    <p>To help me reproduce it, please include:</p>
+    <ul>
+      <li>your device model and its iOS version;</li>
+      <li>what you did, what you expected and what happened instead;</li>
+      <li>a screenshot or a short screen recording, if it helps.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+
+    <h3>Do I need an account?</h3>
+    <p>No. Arty has no account, no sign-up and no sign-in. Everything works on your device.</p>
+
+    <h3>Where is my progress stored? Can I get it back on a new phone?</h3>
+    <p>Your progress (XP, streak, completed lessons, artworks seen) is stored only on your phone. There is no cloud backup and no sync between devices, so a progress that is lost (for example when you delete the app or change phone) cannot be restored.</p>
+
+    <h3>How do I reset my progress?</h3>
+    <p>Open the Profile tab and use "Réinitialiser la progression". Note that this does not clear your "seen in person" list (the artworks you said you saw in a museum). To erase everything, delete the app.</p>
+
+    <h3>What is "seen in person"?</h3>
+    <p>It is a list of artworks you tick when you have seen them in a museum. It is your own declaration and it stays on your phone.</p>
+
+    <h3>How do I stop the daily reminder?</h3>
+    <p>Turn it off in the Profile tab, or in iOS Settings, Notifications, Arty. The reminder is a local notification scheduled on your phone; there are no push notifications.</p>
+
+    <h3>What data do you collect?</h3>
+    <p>Only anonymous usage statistics, with no account and no advertising identifier. See the <a href="privacy/#en">privacy policy</a> for the details.</p>
+
+    <h3>Can I delete my data?</h3>
+    <p>I hold no personal data about you, so there is nothing to delete on my side: your data is on your phone, and deleting the app erases it. Statistics are anonymous and cannot be linked back to you.</p>
+
+    <h2>Image credits</h2>
+    <p>The reproductions of artworks come from Wikimedia Commons and are in the public domain or released under CC0. The artworks shown are all in the public domain. Texts, icon and logo are original to Arty.</p>
+  </section>
+
+  <section lang="fr" id="fr">
+    <h1>Arty - Assistance</h1>
+    <p>Arty est une application mobile pour apprendre l'histoire de l'art : leçons courtes, quiz sur des œuvres et galerie des œuvres découvertes. Elle est éditée par Nikangourou, développeur particulier basé en France. Pour une question, un bug ou une suggestion, écrivez-moi :</p>
+    <p><a href="mailto:nikangourou+arty@icloud.com">nikangourou+arty@icloud.com</a></p>
+
+    <h2>Signaler un problème</h2>
+    <p>Pour m'aider à le reproduire, indiquez si possible :</p>
+    <ul>
+      <li>le modèle de votre appareil et sa version d'iOS ;</li>
+      <li>ce que vous avez fait, ce que vous attendiez et ce qui s'est passé ;</li>
+      <li>une capture d'écran ou un court enregistrement de l'écran, si cela aide.</li>
+    </ul>
+
+    <h2>Questions fréquentes</h2>
+
+    <h3>Faut-il un compte ?</h3>
+    <p>Non. Arty n'a ni compte, ni inscription, ni connexion. Tout fonctionne sur votre appareil.</p>
+
+    <h3>Où est enregistrée ma progression ? Puis-je la retrouver sur un nouveau téléphone ?</h3>
+    <p>Votre progression (XP, série de jours, leçons terminées, œuvres vues) est enregistrée uniquement sur votre téléphone. Il n'y a ni sauvegarde dans le cloud, ni synchronisation entre appareils : une progression perdue (par exemple en supprimant l'application ou en changeant de téléphone) ne peut pas être restaurée.</p>
+
+    <h3>Comment réinitialiser ma progression ?</h3>
+    <p>Ouvrez l'onglet Profil et utilisez « Réinitialiser la progression ». Attention : cela ne vide pas la liste « Vu en vrai » (les œuvres que vous avez dit avoir vues au musée). Pour tout effacer, supprimez l'application.</p>
+
+    <h3>Qu'est-ce que « Vu en vrai » ?</h3>
+    <p>C'est une liste d'œuvres que vous cochez quand vous les avez vues dans un musée. C'est une déclaration de votre part, et elle reste sur votre téléphone.</p>
+
+    <h3>Comment arrêter le rappel quotidien ?</h3>
+    <p>Désactivez-le dans l'onglet Profil, ou dans Réglages iOS, Notifications, Arty. Le rappel est une notification locale programmée sur votre téléphone ; il n'y a pas de notifications push.</p>
+
+    <h3>Quelles données collectez-vous ?</h3>
+    <p>Uniquement des statistiques d'usage anonymes, sans compte et sans identifiant publicitaire. Consultez la <a href="privacy/#fr">politique de confidentialité</a> pour le détail.</p>
+
+    <h3>Puis-je supprimer mes données ?</h3>
+    <p>Je ne détiens aucune donnée personnelle vous concernant, il n'y a donc rien à supprimer de mon côté : vos données sont sur votre téléphone et supprimer l'application les efface. Les statistiques sont anonymes et ne peuvent pas être rattachées à vous.</p>
+
+    <h2>Crédits des images</h2>
+    <p>Les reproductions d'œuvres proviennent de Wikimedia Commons et sont dans le domaine public ou publiées sous licence CC0. Toutes les œuvres présentées sont dans le domaine public. Les textes, l'icône et le logo sont originaux d'Arty.</p>
+  </section>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var sections = { en: document.getElementById('en'), fr: document.getElementById('fr') };
+      var buttons = document.querySelectorAll('nav button');
+      function show(lang) {
+        root.lang = lang;
+        for (var k in sections) sections[k].classList.toggle('active', k === lang);
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === lang); });
+        try { history.replaceState(null, '', '#' + lang); } catch (e) {}
+      }
+      root.classList.add('js');
+      buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.set); }); });
+      var wanted = location.hash.slice(1);
+      if (!sections[wanted]) wanted = (navigator.language || 'en').slice(0, 2) === 'fr' ? 'fr' : 'en';
+      show(wanted);
+    })();
+  </script>
+</body>
+</html>
