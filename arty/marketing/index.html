@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arty - Learn art history, a few minutes a day</title>
+  <meta name="description" content="Arty is an art history app: short lessons, quizzes about famous artworks and a gallery of the works you discover. No account needed, your progress stays on your phone.">
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+    nav { display: none; gap: .5rem; margin-bottom: 1.5rem; }
+    .js nav { display: flex; }
+    nav button { font: inherit; padding: .3rem .8rem; border: 1px solid currentColor; border-radius: .4rem; background: none; color: inherit; cursor: pointer; }
+    nav button[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }
+    .js section[lang]:not(.active) { display: none; }
+    section + section { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #8884; }
+    .js section + section { margin-top: 0; padding-top: 0; border-top: 0; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Language / Langue">
+    <button type="button" data-set="en">English</button>
+    <button type="button" data-set="fr">Français</button>
+  </nav>
+
+  <section lang="en" id="en">
+    <h1>Arty</h1>
+    <p><strong>Learn art history in a few minutes a day.</strong> Short lessons, quizzes about famous artworks and a gallery of everything you have discovered. Published by Nikangourou.</p>
+
+    <h2>Features</h2>
+    <ul>
+      <li><strong>Short lessons</strong>, to learn at your own pace, a few minutes at a time.</li>
+      <li><strong>Quizzes about artworks</strong>: find the title, the date, the artist.</li>
+      <li><strong>A gallery</strong> of the works you have discovered, with anecdotes and where to see them.</li>
+      <li><strong>Seen in person</strong>: tick the works you have seen in a museum.</li>
+      <li><strong>A daily streak and an optional reminder</strong> to build the habit.</li>
+    </ul>
+
+    <h2>Private by design</h2>
+    <p>No account, no sign-up. Your progress stays on your phone. No ads and no tracking across apps; only anonymous usage statistics.</p>
+
+    <h2>Available on iOS</h2>
+    <p>The app is in French.</p>
+    <p>Questions or suggestions? See the <a href="../#en">support page</a> or write to <a href="mailto:nikangourou+arty@icloud.com">nikangourou+arty@icloud.com</a>.</p>
+    <p><a href="../#en">Support</a> · <a href="../privacy/#en">Privacy policy</a></p>
+  </section>
+
+  <section lang="fr" id="fr">
+    <h1>Arty</h1>
+    <p><strong>Apprenez l'histoire de l'art en quelques minutes par jour.</strong> Des leçons courtes, des quiz sur des œuvres célèbres et une galerie de tout ce que vous avez découvert. Édité par Nikangourou.</p>
+
+    <h2>Fonctionnalités</h2>
+    <ul>
+      <li><strong>Des leçons courtes</strong>, à votre rythme, quelques minutes à la fois.</li>
+      <li><strong>Des quiz sur les œuvres</strong> : retrouvez le titre, la date, l'artiste.</li>
+      <li><strong>Une galerie</strong> des œuvres découvertes, avec des anecdotes et les lieux où les voir.</li>
+      <li><strong>Vu en vrai</strong> : cochez les œuvres que vous avez vues au musée.</li>
+      <li><strong>Une série de jours et un rappel facultatif</strong> pour prendre l'habitude.</li>
+    </ul>
+
+    <h2>Respect de la vie privée</h2>
+    <p>Pas de compte, pas d'inscription. Votre progression reste sur votre téléphone. Ni publicité, ni suivi entre applications ; seulement des statistiques d'usage anonymes.</p>
+
+    <h2>Disponible sur iOS</h2>
+    <p>Une question ou une suggestion ? Consultez la <a href="../#fr">page d'assistance</a> ou écrivez à <a href="mailto:nikangourou+arty@icloud.com">nikangourou+arty@icloud.com</a>.</p>
+    <p><a href="../#fr">Assistance</a> · <a href="../privacy/#fr">Politique de confidentialité</a></p>
+  </section>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var sections = { en: document.getElementById('en'), fr: document.getElementById('fr') };
+      var buttons = document.querySelectorAll('nav button');
+      function show(lang) {
+        root.lang = lang;
+        for (var k in sections) sections[k].classList.toggle('active', k === lang);
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === lang); });
+        try { history.replaceState(null, '', '#' + lang); } catch (e) {}
+      }
+      root.classList.add('js');
+      buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.set); }); });
+      var wanted = location.hash.slice(1);
+      if (!sections[wanted]) wanted = (navigator.language || 'en').slice(0, 2) === 'fr' ? 'fr' : 'en';
+      show(wanted);
+    })();
+  </script>
+</body>
+</html>
